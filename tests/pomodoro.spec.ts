@@ -109,7 +109,10 @@ test.describe('Pomodoro', () => {
     await second.goto('/');
 
     const startButton = second.getByRole('button', { name: 'Start' });
-    await expect(second.getByTestId('session-elsewhere-warning')).toBeVisible();
+    const warning = second.getByTestId('session-elsewhere-warning');
+    await expect(warning).toBeVisible();
+    await expect(warning).toHaveRole('alert');
+    await expect(warning).toHaveText('A session is already running in another tab or window.');
     await expect(startButton).toBeDisabled();
 
     const dialog = await openSettingsDialog(second);
@@ -120,7 +123,7 @@ test.describe('Pomodoro', () => {
     await page.getByTestId('reset-timer-menu-item').click();
     await page.getByRole('button', { name: 'Accept' }).click();
 
-    await expect(second.getByTestId('session-elsewhere-warning')).toBeHidden();
+    await expect(warning).toBeHidden();
     await expect(startButton).toBeEnabled();
 
     await second.close();
