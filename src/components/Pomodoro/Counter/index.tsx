@@ -1,6 +1,15 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import Countdown, { CountdownApi, zeroPad } from 'react-countdown';
-import { Box, Center, Flex, HStack, IconButton, Text, useDisclosure } from '@chakra-ui/react';
+import {
+  Alert,
+  Box,
+  Center,
+  Flex,
+  HStack,
+  IconButton,
+  Text,
+  useDisclosure,
+} from '@chakra-ui/react';
 import { GrPowerReset } from 'react-icons/gr';
 import { RippleButton } from '@/components/Pomodoro/components/RippleButton';
 import moment from 'moment';
@@ -454,14 +463,17 @@ export const Counter = () => {
       </RippleButton>
 
       {startBlocked && !isSimpleDisplay && (
-        <Text
+        <Alert.Root
+          status='warning'
+          role='alert'
           data-pw-id='session-elsewhere-warning'
-          fontSize='sm'
-          color='fg.error'
           marginBottom={3}
         >
-          {pomodoroT('sessionInOtherTab')}
-        </Text>
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Title>{pomodoroT('sessionInOtherTab')}</Alert.Title>
+          </Alert.Content>
+        </Alert.Root>
       )}
 
       <Center display={isSimpleDisplay ? 'none' : undefined}>
